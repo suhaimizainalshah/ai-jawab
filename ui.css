@@ -1,0 +1,17 @@
+/* AI Jawab: ink blue for text, a teal seal for approved answers, amber for answers due for review. The device's own fonts. */
+:root{--ink:#13234f;--muted:#52617a;--paper:#f6f8f9;--line:#d5dde4;--seal:#0f7b6c;--seal-soft:#e6f3f0;--due:#b26a00;--due-soft:#fff4dc;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--ink:#e4ebf7;--muted:#a7b3c6;--paper:#10172a;--line:#2b3550;--seal:#5fc7b5;--seal-soft:#13302d;--due:#f0b65a;--due-soft:#3a2a0f}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+h1{font:700 18px/1.2 system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h2{font:700 15px/1.3 system-ui,sans-serif;margin:18px 0 8px}
+p{margin:0 0 8px}.muted{color:var(--muted)}
+button,input,textarea{font:inherit;color:inherit}
+.btn{border:1.5px solid var(--ink);background:transparent;border-radius:8px;padding:7px 13px;font-weight:600;cursor:pointer}
+.btn.go{background:var(--ink);color:var(--paper)}.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+a{color:var(--seal)}
+.seal{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--seal);color:var(--paper);text-align:center;font-weight:800;line-height:22px;font-size:13px}
+.due{background:var(--due-soft);color:var(--due);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700}
+input[type=text],input[type=search],input[type=date],input[type=url],textarea{width:100%;border:1.5px solid var(--line);background:transparent;border-radius:8px;padding:7px 9px}
+label{display:block;font-weight:600;margin:10px 0 4px}

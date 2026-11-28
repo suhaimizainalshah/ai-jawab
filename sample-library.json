@@ -1,0 +1,5 @@
+{ "app": "AI Jawab", "version": 1, "answers": [
+ { "id": "s-mfa", "question": "Do you enforce multi-factor authentication for all staff accounts?", "variants": ["Is 2FA required to access company systems?"], "answer": "Yes. Multi-factor authentication is required on every account that can reach company or client data.", "evidence": [{ "label": "Access policy", "url": "https://example.com/access-policy" }], "owner": "Example Ltd", "reviewBy": "2027-06-30" },
+ { "id": "s-enc", "question": "Is customer data encrypted at rest and in transit?", "variants": ["Describe your encryption of data"], "answer": "Yes. Data is encrypted in transit with TLS 1.2 or later, and at rest with AES-256.", "evidence": [], "owner": "Example Ltd", "reviewBy": "2025-01-31" },
+ { "id": "s-ai", "question": "Do you use customer data to train AI models?", "variants": ["Is our data used for machine learning?"], "answer": "No. Customer data is never used to train AI models.", "evidence": [], "owner": "Example Ltd", "reviewBy": "2027-06-30" }
+]}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your answer library: AI Jawab</title><link rel="stylesheet" href="ui.css">
+<style>
+.wrap{max-width:62rem;margin:0 auto;padding:28px 24px 60px}header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:20px}@media(max-width:760px){.layout{grid-template-columns:1fr}}
+.list{border-top:2px solid var(--ink)}.item{border-bottom:1px solid var(--line);padding:12px 2px;cursor:pointer}.item[aria-current=true]{background:var(--seal-soft)}
+.item h3{font:600 14px/1.35 system-ui,sans-serif;margin:0 0 4px}.item p{margin:0;color:var(--muted);font-size:13px}
+form{border:1.5px solid var(--line);border-radius:14px;padding:6px 18px 18px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.empty{padding:16px 0;color:var(--muted)}
+</style></head>
+<body><div class="wrap">
+<header><span class="seal" aria-hidden="true">✓</span><h1>Your answer library</h1></header>
+<p class="muted">Approved answers to questions your customers ask, such as on security, privacy and AI. Stored in this browser only; export a copy to back it up or share it with your team.</p>
+<div class="tools"><input type="search" id="find" placeholder="Find an answer" aria-label="Find an answer" style="max-width:20rem">
+<button class="btn" id="new" type="button">Add an answer</button><button class="btn" id="export" type="button">Export</button>
+<label class="btn" style="margin:0;font-weight:600">Import<input type="file" id="import" accept="application/json" hidden></label></div>
+<p id="msg" role="status" class="muted"></p>
+<div class="layout">
+  <div><div class="list" id="list"></div></div>
+  <form id="form" novalidate>
+    <h2 id="form-title">Add an answer</h2>
+    <label for="question">The question, as customers usually ask it</label><input type="text" id="question" required>
+    <label for="variants">Other ways it’s asked <span class="muted">(one per line)</span></label><textarea id="variants" rows="3"></textarea>
+    <label for="answer">Your approved answer</label><textarea id="answer" rows="5" required></textarea>
+    <label for="evidence">Evidence <span class="muted">(one per line: a name, then a link)</span></label><textarea id="evidence" rows="2" placeholder="Access policy https://…"></textarea>
+    <label for="owner">Approved by</label><input type="text" id="owner">
+    <label for="reviewBy">Review by</label><input type="date" id="reviewBy">
+    <div class="row"><button class="btn go" type="submit" id="save">Save answer</button><button class="btn" type="button" id="del" hidden>Delete answer</button></div>
+  </form>
+</div></div>
+<script src="match.js"></script><script src="library.js"></script>
+</body></html>
