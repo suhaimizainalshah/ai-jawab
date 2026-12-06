@@ -33,3 +33,7 @@ Zip the folder's contents (not the folder itself). Permissions to explain in the
 | `icons/` | Toolbar and store icons |
 | `sample-library.json` | Three example answers to try it with |
 | `PRIVACY.md` | What it does and doesn't do with your data |
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
