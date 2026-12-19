@@ -5,6 +5,13 @@
   if (window.__aiJawab) return;
   var found = [];
   function text(el) { return el ? (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+  /* Only http(s) evidence URLs become links. A stored or imported library
+     could otherwise plant a javascript: link; anything else is shown as
+     plain text, never as an href. */
+  function safeUrl(u) {
+    if (typeof u !== 'string') return null;
+    try { var x = new URL(u.trim()); return (x.protocol === 'http:' || x.protocol === 'https:') ? x.href : null; } catch (e) { return null; }
+  }
   function questionFor(field) {
     var t = '';
     if (field.id) { var l = document.querySelector('label[for="' + CSS.escape(field.id) + '"]'); if (l) t = text(l); }
@@ -55,7 +62,7 @@
       pop.querySelector('.ans').textContent = e.answer;
       if (old) pop.querySelector('.warn').textContent = 'Review date passed (' + e.reviewBy + '): check it is still true before inserting.';
       var ev = pop.querySelector('.ev');
-      if ((e.evidence || []).length) { ev.textContent = 'Evidence: '; e.evidence.forEach(function (x, i) { var a = document.createElement('a'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = x.label || x.url; if (i) ev.appendChild(document.createTextNode(', ')); ev.appendChild(a); }); }
+      if ((e.evidence || []).length) { ev.textContent = 'Evidence: '; e.evidence.forEach(function (x, i) { if (i) ev.appendChild(document.createTextNode(', ')); var u = safeUrl(x && x.url); if (u) { var a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = x.label || u; ev.appendChild(a); } else { var s = document.createElement('span'); s.textContent = (x && x.label) || 'link removed (not an http/https address)'; ev.appendChild(s); } }); }
       else ev.textContent = 'No evidence linked.';
       var btns = pop.querySelectorAll('.btn');
       btns[0].addEventListener('click', function () { if (setValue(item.field, e.answer)) { chip.textContent = 'Inserted. Check it before you submit.'; } else { chip.textContent = 'This field can’t take that answer: choose an option yourself.'; } pop.remove(); pop = null; });
