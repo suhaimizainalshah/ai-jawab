@@ -1,5 +1,5 @@
 /* AI Jawab: ink blue for text, a teal seal for approved answers, amber for answers due for review. The device's own fonts. */
-:root{--ink:#13234f;--muted:#52617a;--paper:#f6f8f9;--line:#d5dde4;--seal:#0f7b6c;--seal-soft:#e6f3f0;--due:#b26a00;--due-soft:#fff4dc;color-scheme:light dark}
+:root{--ink:#13234f;--muted:#52617a;--paper:#f6f8f9;--line:#d5dde4;--seal:#0f7b6c;--seal-soft:#e6f3f0;--due:#8a5200;--due-soft:#fff4dc;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--ink:#e4ebf7;--muted:#a7b3c6;--paper:#10172a;--line:#2b3550;--seal:#5fc7b5;--seal-soft:#13302d;--due:#f0b65a;--due-soft:#3a2a0f}}
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}

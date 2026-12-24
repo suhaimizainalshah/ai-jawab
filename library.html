@@ -11,7 +11,7 @@ form{border:1.5px solid var(--line);border-radius:14px;padding:6px 18px 18px}.ro
 <body><div class="wrap">
 <header><span class="seal" aria-hidden="true">✓</span><h1>Your answer library</h1></header>
 <p class="muted">Approved answers to questions your customers ask, such as on security, privacy and AI. Stored in this browser only; export a copy to back it up or share it with your team.</p>
-<div class="tools"><input type="search" id="find" placeholder="Find an answer" aria-label="Find an answer" style="max-width:20rem">
+<div class="tools"><input type="search" id="find" placeholder="Find an answer, or paste a question" aria-label="Find an answer, or paste a question" style="max-width:20rem">
 <button class="btn" id="new" type="button">Add an answer</button><button class="btn" id="export" type="button">Export</button>
 <label class="btn" style="margin:0;font-weight:600">Import<input type="file" id="import" accept="application/json" hidden></label></div>
 <p id="msg" role="status" class="muted"></p>
@@ -25,7 +25,7 @@ form{border:1.5px solid var(--line);border-radius:14px;padding:6px 18px 18px}.ro
     <label for="evidence">Evidence <span class="muted">(one per line: a name, then a link)</span></label><textarea id="evidence" rows="2" placeholder="Access policy https://…"></textarea>
     <label for="owner">Approved by</label><input type="text" id="owner">
     <label for="reviewBy">Review by</label><input type="date" id="reviewBy">
-    <div class="row"><button class="btn go" type="submit" id="save">Save answer</button><button class="btn" type="button" id="del" hidden>Delete answer</button></div>
+    <div class="row"><button class="btn go" type="submit" id="save">Save answer</button><button class="btn" type="button" id="copy" hidden>Copy answer</button><button class="btn" type="button" id="del" hidden>Delete answer</button></div>
   </form>
 </div></div>
 <script src="match.js"></script><script src="library.js"></script>

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AI Jawab: questionnaire answers",
   "short_name": "AI Jawab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Answer security and AI questionnaires from your own approved answers. Works on your device; nothing is sent anywhere.",
   "minimum_chrome_version": "116",
   "permissions": ["storage", "activeTab", "scripting"],
